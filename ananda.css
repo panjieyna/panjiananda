@@ -32,8 +32,17 @@
     --shadow: rgba(0, 0, 0, 0.3);
 }
 
-/* Smooth transition untuk semua elemen saat ganti theme */
-* {
+/* Smooth transition for theme-aware elements */
+body,
+.navbar,
+.sidebar,
+.skill-badge,
+.tag,
+.contact-card,
+.project-image,
+.cv-item,
+.theme-toggle,
+.footer {
     transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
@@ -42,7 +51,7 @@ html {
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     line-height: 1.7;
     color: var(--text);
     background-color: var(--bg-secondary);
@@ -87,6 +96,47 @@ a:hover {
     justify-content: center;
     align-items: center;
     position: relative;
+    gap: 2rem;
+}
+
+.nav-brand {
+    position: absolute;
+    left: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    font-size: 0.85rem;
+    border-radius: 10px;
+    letter-spacing: 0.5px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nav-brand:hover {
+    color: white;
+    transform: translateY(-50%) scale(1.05);
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.nav-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.nav-overlay.active {
+    display: block;
+    opacity: 1;
 }
 
 .nav-links {
@@ -267,7 +317,7 @@ a:hover {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    color: #000000;
+    color: var(--text-light);
     font-size: 0.9rem;
     margin-bottom: 2rem;
     width: 100%;
@@ -277,9 +327,8 @@ a:hover {
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
-    align-items: flex-start;
+    align-items: center;
     width: 100%;
-    padding-left: 0.5rem;
     margin-top: 1rem;
 }
 
@@ -333,6 +382,67 @@ a:hover {
     color: var(--text);
     position: relative;
     display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 48px;
+    height: 3px;
+    background: var(--primary);
+    border-radius: 2px;
+}
+
+.hero-tagline {
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+    line-height: 1.5;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.6rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+    background: var(--hover);
+    color: var(--primary);
+    border-color: var(--primary);
 }
 
 .section-description {
@@ -427,22 +537,23 @@ a:hover {
 
 .project-image {
     width: 100%;
-    height: auto;
+    height: 220px;
     border-radius: 12px;
     overflow: hidden;
     margin-bottom: 1.5rem;
     position: relative;
     background: var(--bg-secondary);
     border: 1px solid var(--border);
-    cursor: pointer;
+    cursor: zoom-in;
     display: block;
 }
 
 .project-image img {
     width: 100%;
-    height: auto;
+    height: 100%;
     display: block;
-    object-fit: contain;
+    object-fit: cover;
+    object-position: top;
     transition: transform 0.5s ease;
 }
 
@@ -462,6 +573,9 @@ a:hover {
     justify-content: center;
     opacity: 0;
     transition: opacity 0.3s ease;
+    text-decoration: none;
+    z-index: 2;
+    cursor: pointer;
 }
 
 .project-image:hover .project-image-overlay {
@@ -684,15 +798,15 @@ a:hover {
     align-items: center;
     gap: 1rem;
     padding: 1.5rem;
-    background: linear-gradient(135deg, #ffffff 0%, #fafbfc 100%);
-    border: 1px solid #e5e7eb;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
     border-radius: 12px;
     text-decoration: none;
     color: inherit;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 2px 8px var(--shadow);
 }
 
 .contact-card::before {
@@ -747,7 +861,7 @@ a:hover {
     margin: 0 0 0.25rem 0;
     font-size: 1rem;
     font-weight: 600;
-    color: #1a202c;
+    color: var(--text);
     letter-spacing: -0.01em;
     transition: color 0.3s ease;
 }
@@ -755,7 +869,7 @@ a:hover {
 .contact-info p {
     margin: 0;
     font-size: 0.825rem;
-    color: #718096;
+    color: var(--text-light);
     font-weight: 400;
     word-break: break-word;
     transition: color 0.3s ease;
@@ -805,8 +919,9 @@ a:hover {
    FOOTER
    ===================== */
 .footer {
-    background: #1e293b;
-    color: #e4e4e4;
+    background: var(--bg-primary);
+    color: var(--text-light);
+    border-top: 1px solid var(--border);
     padding: 2.5rem 0;
     text-align: center;
     margin-top: 5rem;
@@ -817,7 +932,7 @@ a:hover {
 }
 
 .footer-container a {
-    color: #6b9efc;
+    color: var(--primary);
     text-decoration: underline;
 }
 
@@ -901,7 +1016,7 @@ a:hover {
 }
 
 [data-theme="dark"] .contact-card {
-    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    background: var(--bg-primary);
     border-color: var(--border);
 }
 
@@ -914,8 +1029,9 @@ a:hover {
 }
 
 [data-theme="dark"] .footer {
-    background: #0f172a;
-    color: #cbd5e1;
+    background: var(--bg-primary);
+    color: var(--text-light);
+    border-top-color: var(--border);
 }
 
 [data-theme="dark"] .form-group input,
@@ -954,10 +1070,9 @@ a:hover {
     }
 
     .social-links {
-        align-items: flex-start;
-        padding-left: 1rem;
-        width: fit-content;
-        margin: 1rem auto 0 0;
+        align-items: center;
+        width: 100%;
+        margin: 1rem auto 0;
     }
 
     .content {
@@ -978,6 +1093,16 @@ a:hover {
         display: flex;
     }
 
+    .nav-brand {
+        position: static;
+        transform: none;
+        order: 0;
+    }
+
+    .nav-brand:hover {
+        transform: scale(1.05);
+    }
+
     .nav-container {
         justify-content: space-between;
         padding: 1rem;
@@ -995,6 +1120,7 @@ a:hover {
         box-shadow: -5px 0 20px var(--shadow);
         transition: right 0.3s ease;
         gap: 1rem;
+        z-index: 1001;
     }
 
     .nav-links.active {
@@ -1010,8 +1136,11 @@ a:hover {
     }
 
     .social-links {
-        align-items: flex-start;
-        padding-left: 0.5rem;
+        align-items: center;
+    }
+
+    .hero-tagline {
+        font-size: 1.15rem;
     }
 
     .project-header,

@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ananda - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
     <link rel="stylesheet" href="ananda.css">
 </head>
@@ -13,7 +16,8 @@
 
 <nav class="navbar" id="navbar">
     <div class="nav-container">
-        <div class="nav-links">
+        <a href="#home" class="nav-brand">PA</a>
+        <div class="nav-links" id="navLinks">
             <a href="#home" class="nav-link active">Home</a>
             <a href="#projects" class="nav-link">Projects</a>
             <a href="#cv" class="nav-link">CV</a>
@@ -40,7 +44,7 @@
     </div>
 </nav>
 
-
+<div class="nav-overlay" id="navOverlay"></div>
 
     <!-- Main Container -->
     <div class="main-container">
@@ -48,8 +52,7 @@
         <aside class="sidebar" id="sidebar">
             <div class="profile-section">
                 <div class="profile-image-wrapper">
-                    <img src="images/image.png
-                    " alt="Profile Photo" class="profile-image" id="profileImage">
+                    <img src="images/image.png" alt="Profile Photo" class="profile-image" id="profileImage">
                 </div>
                 <h1 class="profile-name">Panji Ananda</h1>
                 <p class="profile-title">Informatics Student</p>
@@ -67,13 +70,13 @@
                 </svg>
                 <span>Email</span>
             </a>
-                    <a href="https://github.com/ifs24044" target="_blank" class="social-link" title="GitHub">
+                    <a href="https://github.com/ifs24044" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub">
                         <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
                         </svg>
-                        <span>Github</span>
+                        <span>GitHub</span>
                     </a>
-                    <a href="https://instagram.com/panjianandaaa" target="_blank" class="social-link" title="Instagram">
+                    <a href="https://instagram.com/panjianandaaa" target="_blank" rel="noopener noreferrer" class="social-link" title="Instagram">
                         <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
                         </svg>
@@ -87,6 +90,11 @@
         <main class="content">
             <!-- Home Section -->
             <section id="home" class="section">
+                <p class="hero-tagline">Hi, I'm Panji — I build web apps &amp; design intuitive UI.</p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn-primary">View Projects</a>
+                    <a href="#contact" class="btn-secondary">Get in Touch</a>
+                </div>
                 <h2 class="section-title">Bio</h2>
                 <div class="bio-content">
                     <p>
@@ -116,7 +124,7 @@
                         </div>
                         <div class="skill-badge">
                             <i class="devicon-thymeleaf-plain colored"></i>
-                            .Thymeleaf
+                            Thymeleaf
                         </div>
                         <div class="skill-badge">
                             <i class="devicon-bootstrap-plain colored"></i>
@@ -160,10 +168,10 @@
                 
                 <div class="project-item">
                     <div class="project-image">
-                       <img src="images/ananta.png">
-                        <div class="project-image-overlay">
+                       <img src="images/ananta.png" alt="Screenshot Ananta-Resto Menu Management">
+                        <a href="https://github.com/ifs24044/ifs24044-pbo-proyek" target="_blank" rel="noopener noreferrer" class="project-image-overlay">
                             <span class="project-overlay-text">View Project</span>
-                        </div>
+                        </a>
                     </div>
                     <div class="project-content">
                         <div class="project-header">
@@ -196,10 +204,10 @@
 
                 <div class="project-item">
                     <div class="project-image">
-                       <img src="images/aksara.png">
-                        <div class="project-image-overlay">
+                       <img src="images/aksara.png" alt="Screenshot Boan Aksara website">
+                        <a href="https://github.com/bryansiagian/BoanAksara" target="_blank" rel="noopener noreferrer" class="project-image-overlay">
                             <span class="project-overlay-text">View Project</span>
-                        </div>
+                        </a>
                     </div>
                     <div class="project-content">
                         <div class="project-header">
@@ -241,10 +249,10 @@
 
                 <div class="project-item">
                     <div class="project-image">
-                       <img src="images/desain.png">
-                        <div class="project-image-overlay">
+                       <img src="images/desain.png" alt="Screenshot TanoGrow Figma design">
+                        <a href="https://www.figma.com/proto/a7XZrJRBJtqRI3Sx3JYUbm/TanoGrow?node-id=3-2&t=XAnsORH50UgmRd1v-1&starting-point-node-id=3%3A2" target="_blank" rel="noopener noreferrer" class="project-image-overlay">
                             <span class="project-overlay-text">View Project</span>
-                        </div>
+                        </a>
                     </div>
                     <div class="project-content">
                         <div class="project-header">
@@ -282,10 +290,10 @@
 
                 <div class="project-item">
                     <div class="project-image">
-                        <img src="images/baribatao.png">
-                        <div class="project-image-overlay">
+                        <img src="images/baribatao.png" alt="Screenshot Bariba Tao logistics system">
+                        <a href="https://github.com/ifs24044/BaribaTao.Logistic" target="_blank" rel="noopener noreferrer" class="project-image-overlay">
                             <span class="project-overlay-text">View Project</span>
-                        </div>
+                        </a>
                     </div>
                     <div class="project-content">
                         <div class="project-header">
@@ -359,7 +367,7 @@
                                 <span class="cv-year">November 2025 - November 2026</span>
                             </div>
                             <p class="cv-institution">Himasti | Institut Teknologi Del</p>
-                            <p class="cv-description">Member of Himasti (Himpunan Mahasiswa Sarjana Informatika) with position as member of Fund and Business (Danus) awkw.</p>
+                            <p class="cv-description">Member of Himasti (Himpunan Mahasiswa Sarjana Informatika) in the Fund and Business (Danus) division.</p>
                         </div>
                     </div>
                 </div>
@@ -376,7 +384,7 @@
                                 <span class="cv-year">2024</span>
                             </div>
                             <p class="cv-institution">Samsung</p>
-                            <p class="cv-description">Built an paper about creating a weather monitoring system</p>
+                            <p class="cv-description">Authored a paper on creating a weather monitoring system.</p>
                         </div>
                     </div>
 
@@ -390,7 +398,7 @@
                                 <span class="cv-year">2025</span>
                             </div>
                             <p class="cv-institution">Gemastik</p>
-                            <p class="cv-description">Built an application design, namely TanoGrow, which makes it easier for farmers to farm</p>
+                            <p class="cv-description">Designed TanoGrow, an application that helps farmers manage farming activities more efficiently.</p>
                         </div>
                     </div>
                 </div>

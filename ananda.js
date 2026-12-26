@@ -69,35 +69,46 @@ if (window.matchMedia) {
 // Log theme initialization
 console.log(`Theme initialized: ${currentTheme} mode 🎨`);
 const hamburger = document.getElementById('hamburger');
-const navLinks = document.querySelector('.nav-links');
+const navLinks = document.getElementById('navLinks');
+const navOverlay = document.getElementById('navOverlay');
+
+function closeMobileMenu() {
+    navLinks.classList.remove('active');
+    navOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+
+    const spans = hamburger.querySelectorAll('span');
+    spans[0].style.transform = 'none';
+    spans[1].style.opacity = '1';
+    spans[2].style.transform = 'none';
+}
+
+function openMobileMenu() {
+    navLinks.classList.add('active');
+    navOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
 
 hamburger.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    
-    // Animate hamburger icon
-    const spans = hamburger.querySelectorAll('span');
     if (navLinks.classList.contains('active')) {
+        closeMobileMenu();
+    } else {
+        openMobileMenu();
+
+        const spans = hamburger.querySelectorAll('span');
         spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
         spans[1].style.opacity = '0';
         spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
-    } else {
-        spans[0].style.transform = 'none';
-        spans[1].style.opacity = '1';
-        spans[2].style.transform = 'none';
     }
 });
 
+if (navOverlay) {
+    navOverlay.addEventListener('click', closeMobileMenu);
+}
+
 // Close mobile menu when clicking on a link
 document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        
-        // Reset hamburger animation
-        const spans = hamburger.querySelectorAll('span');
-        spans[0].style.transform = 'none';
-        spans[1].style.opacity = '1';
-        spans[2].style.transform = 'none';
-    });
+    link.addEventListener('click', closeMobileMenu);
 });
 
 // Active Navigation Link on Scroll
@@ -246,14 +257,10 @@ document.querySelectorAll('.project-item').forEach((item, index) => {
     observer.observe(item);
 });
 
-// Project image click to enlarge
-document.querySelectorAll('.project-image').forEach(projectImg => {
+// Project image click to enlarge (image only, not overlay link)
+document.querySelectorAll('.project-image img').forEach(projectImg => {
     projectImg.addEventListener('click', function(e) {
-        // Don't trigger if clicking on overlay text
-        if (e.target.classList.contains('project-overlay-text')) return;
-        
-        const img = this.querySelector('img');
-        if (!img) return;
+        e.stopPropagation();
         
         // Create fullscreen overlay
         const overlay = document.createElement('div');
@@ -273,7 +280,8 @@ document.querySelectorAll('.project-image').forEach(projectImg => {
         `;
         
         const enlargedImg = document.createElement('img');
-        enlargedImg.src = img.src;
+        enlargedImg.src = this.src;
+        enlargedImg.alt = this.alt || 'Project screenshot';
         enlargedImg.style.cssText = `
             max-width: 90%;
             max-height: 90%;
@@ -485,18 +493,6 @@ formInputs.forEach(input => {
     }
 });
 
-// Parallax effect on sidebar (desktop only)
-if (window.innerWidth > 1024) {
-    window.addEventListener('scroll', () => {
-        const scrolled = window.pageYOffset;
-        const sidebar = document.querySelector('.sidebar');
-        
-        if (sidebar && scrolled < 500) {
-            sidebar.style.transform = `translateY(${scrolled * 0.1}px)`;
-        }
-    });
-}
-
 // Project links hover effect
 document.querySelectorAll('.project-link').forEach(link => {
     link.addEventListener('mouseenter', function() {
@@ -515,22 +511,6 @@ document.querySelectorAll('.project-link').forEach(link => {
     });
 });
 
-// Copy email on click (social link)
-const emailLink = document.querySelector('.social-link[href^="mailto:"]');
-if (emailLink) {
-    emailLink.addEventListener('click', function(e) {
-        e.preventDefault();
-        const email = this.getAttribute('href').replace('mailto:', '');
-        
-        navigator.clipboard.writeText(email).then(() => {
-            showNotification('Email copied to clipboard!', 'success');
-        }).catch(() => {
-            // Fallback: open email client
-            window.location.href = this.getAttribute('href');
-        });
-    });
-}
-
 // Easter Egg: Konami Code
 let konamiCode = [];
 const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
@@ -538,7 +518,7 @@ const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLe
 document.addEventListener('keydown', (e) => {
     konamiCode.push(e.key);
     konamiCode.splice(-konamiSequence.length - 1, konamiCode.length - konamiSequence.length);
-    
+
     if (konamiCode.join('').includes(konamiSequence.join(''))) {
         activateEasterEgg();
     }
@@ -549,12 +529,12 @@ function activateEasterEgg() {
     for (let i = 0; i < 50; i++) {
         createConfetti();
     }
-    
+
     showNotification('🎉 You found the secret! 🎉', 'success');
-    
+
     // Add party mode
     document.body.style.animation = 'hueRotate 3s infinite';
-    
+
     if (!document.querySelector('#party-animation')) {
         const style = document.createElement('style');
         style.id = 'party-animation';
@@ -566,7 +546,7 @@ function activateEasterEgg() {
         `;
         document.head.appendChild(style);
     }
-    
+
     setTimeout(() => {
         document.body.style.animation = '';
     }, 3000);
