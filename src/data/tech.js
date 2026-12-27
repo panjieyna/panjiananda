@@ -11,6 +11,19 @@ export const techIcons = {
   Figma: 'devicon-figma-plain colored',
   MySQL: 'devicon-mysql-plain colored',
   GitHub: 'devicon-github-original',
+  Livewire: 'devicon-livewire-plain colored',
+  PHP: 'devicon-php-plain colored',
+  'Tailwind CSS': 'devicon-tailwindcss-original colored',
+  PostgreSQL: 'devicon-postgresql-plain colored',
+  'Nuxt.js': 'devicon-nuxtjs-plain colored',
+  TypeScript: 'devicon-typescript-plain colored',
+  Supabase: 'devicon-supabase-plain colored',
+  'Google Gemini API': 'devicon-google-plain colored',
+  'Vue.js': 'devicon-vuejs-plain colored',
+  Bun: 'devicon-bun-plain',
+  SQLite: 'devicon-sqlite-plain colored',
+  Vite: 'devicon-vitejs-plain colored',
+  Vitest: 'devicon-vitest-plain colored',
 }
 
 // Urutan yang tampil di bagian Tech Stack

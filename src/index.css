@@ -524,7 +524,7 @@ a:hover {
 
 .project-image {
     width: 100%;
-    height: 220px;
+    aspect-ratio: 16 / 9; /* Sama dengan ukuran foto preview, supaya tidak terpotong */
     border-radius: 12px;
     overflow: hidden;
     margin-bottom: 1.5rem;
@@ -605,6 +605,47 @@ a:hover {
     line-height: 1.7;
 }
 
+.project-contributions {
+    margin-bottom: 1rem;
+}
+
+.project-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: none;
+    border: none;
+    color: var(--primary);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.project-toggle:hover {
+    color: var(--primary-dark);
+}
+
+.project-toggle .icon {
+    transition: transform 0.3s ease;
+}
+
+.project-toggle[aria-expanded="true"] .icon {
+    transform: rotate(180deg);
+}
+
+.project-highlights {
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-top: 0.75rem;
+    padding-left: 1.25rem;
+    animation: fadeIn 0.3s ease;
+}
+
+.project-highlights li {
+    margin-bottom: 0.35rem;
+}
+
 .project-tags {
     display: flex;
     flex-wrap: wrap;
@@ -641,7 +682,8 @@ a:hover {
 
 .project-links {
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
     margin-top: 1rem;
 }
 
