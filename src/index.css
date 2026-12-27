@@ -42,7 +42,7 @@ body,
 .project-image,
 .cv-item,
 .theme-toggle,
-.footer {
+.footer-container {
     transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
@@ -969,36 +969,59 @@ a:hover {
    FOOTER
    ===================== */
 .footer {
-    color: var(--text-light);
     max-width: 900px;
-    margin-top: 5rem;
-    padding-right: 2rem;
-    text-align: center;
+    padding: 0 2rem 2rem 0;
 }
 
 .footer-container {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    color: var(--text-light);
+    font-size: 0.9rem;
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.footer-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+}
+
+.footer-name {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.footer-bottom {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
     border-top: 1px solid var(--border);
-    padding: 2.5rem 0;
+    font-size: 0.85rem;
 }
 
-.footer-container p {
-    margin-bottom: 0.5rem;
+.footer-bottom a {
+    font-weight: 600;
 }
 
-.footer-container a {
-    color: var(--primary);
-    text-decoration: underline;
+.footer-top {
+    gap: 0.4rem;
+    font-family: inherit;
+    cursor: pointer;
 }
 
-.heart {
-    display: inline-block;
-    animation: pulse 1.5s infinite;
-    color: var(--primary);
+.footer-top .icon {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.3s ease;
 }
 
-@keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.2); }
+.footer-top:hover .icon {
+    transform: translateY(-3px);
 }
 
 /* =====================
@@ -1194,7 +1217,7 @@ body.party {
 @media (max-width: 1024px) {
     .main-container {
         grid-template-columns: 1fr;
-        gap: 3rem;
+        gap: 0;
         padding-top: 60px;
     }
 
@@ -1208,6 +1231,7 @@ body.party {
         padding: 2rem 1rem;
         background: var(--bg-primary);
         border-bottom: 1px solid var(--border);
+        margin-bottom: 3rem;
         width: 100%;
     }
 
@@ -1224,10 +1248,8 @@ body.party {
     }
 
     .footer {
-        background: var(--bg-primary);
         max-width: 100%;
-        padding-right: 0;
-        margin-top: 2rem;
+        padding: 0 2rem 2rem;
     }
 
     .theme-toggle {
@@ -1343,6 +1365,14 @@ body.party {
     }
 
     .content {
+        padding: 1.5rem;
+    }
+
+    .footer {
+        padding: 0 1.5rem 1.5rem;
+    }
+
+    .footer-container {
         padding: 1.5rem;
     }
 
