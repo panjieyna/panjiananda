@@ -707,10 +707,29 @@ a:hover {
 }
 
 .cv-category-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     font-size: 1.3rem;
     font-weight: 600;
     margin-bottom: 1.5rem;
     color: var(--text);
+}
+
+.cv-category-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+    color: var(--primary);
+}
+
+.cv-category-icon svg {
+    width: 20px;
+    height: 20px;
 }
 
 .cv-item {
@@ -785,6 +804,10 @@ a:hover {
 .cv-description {
     color: var(--text-light);
     line-height: 1.7;
+}
+
+.cv-certificate {
+    margin-top: 0.75rem;
 }
 
 .btn-download {
