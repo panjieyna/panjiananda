@@ -1,4 +1,4 @@
-import { contacts } from '../data/contacts'
+import { contacts, linkTarget } from '../data/contacts'
 import Section from './Section'
 
 export default function Contact() {
@@ -13,7 +13,7 @@ export default function Contact() {
           <a
             key={id}
             href={href}
-            target={href.startsWith('mailto:') ? undefined : '_blank'}
+            target={linkTarget(href)}
             rel="noopener noreferrer"
             className={`contact-card ${id}`}
           >

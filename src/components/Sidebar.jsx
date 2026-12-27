@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import photo from '../assets/images/image.webp'
-import { socialLinks } from '../data/contacts'
+import { campusMap, campusWebsite, linkTarget, socialLinks } from '../data/contacts'
 import Lightbox from './Lightbox'
 
 export default function Sidebar() {
@@ -14,12 +14,22 @@ export default function Sidebar() {
         </button>
         <h1 className="profile-name">Panji Ananda</h1>
         <p className="profile-title">Informatics Student</p>
-        <p className="profile-institution">Institut Teknologi Del</p>
-        <div className="profile-location">North Sumatera, Indonesia</div>
+        <a href={campusWebsite} target="_blank" rel="noopener noreferrer" className="profile-institution">
+          Institut Teknologi Del
+        </a>
+        <a
+          href={campusMap}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="profile-location"
+          title="View campus on Google Maps"
+        >
+          North Sumatera, Indonesia
+        </a>
 
         <div className="social-links">
           {socialLinks.map(({ label, href, Icon }) => (
-            <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="social-link" title={label}>
+            <a key={label} href={href} target={linkTarget(href)} rel="noopener noreferrer" className="social-link" title={label}>
               <Icon className="icon" />
               <span>{label}</span>
             </a>

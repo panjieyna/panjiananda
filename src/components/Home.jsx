@@ -1,3 +1,4 @@
+import { campusWebsite } from '../data/contacts'
 import Section from './Section'
 import SectionLink from './SectionLink'
 
@@ -14,14 +15,13 @@ export default function Home() {
       <div className="bio-content">
         <p>
           I am an Informatics student at{' '}
-          <a href="https://www.del.ac.id/" target="_blank" rel="noopener noreferrer">Institut Teknologi Del</a>, Indonesia.
+          <a href={campusWebsite} target="_blank" rel="noopener noreferrer">Institut Teknologi Del</a>, Indonesia.
           My interests include <strong>Web Development</strong> and <strong>UI/UX Design</strong>.
           I am passionate about creating innovative solutions and learning new technologies.
         </p>
         <p>
           Currently, I'm focusing on web development with modern frameworks like{' '}
-          <strong>Spring Boot</strong> and <strong>Thymeleaf</strong>.
-          I enjoy participating in and contributing to open-source projects.
+          <strong>Laravel</strong>, <strong>Livewire</strong>, and <strong>Vue.js</strong>.
         </p>
       </div>
     </Section>
