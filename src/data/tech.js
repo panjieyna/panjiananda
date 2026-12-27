@@ -28,15 +28,21 @@ export const techIcons = {
 
 // Urutan yang tampil di bagian Tech Stack
 export const skills = [
-  'Spring Boot',
   'Laravel',
+  'Livewire',
+  'Vue.js',
+  'Nuxt.js',
+  'Tailwind CSS',
+  'TypeScript',
+  'JavaScript',
+  'HTML',
+  'CSS',
+  'Spring Boot',
   'Thymeleaf',
   'Bootstrap',
   'Java',
-  'HTML',
-  'CSS',
-  'JavaScript',
-  'Figma',
+  'PostgreSQL',
   'MySQL',
+  'Figma',
   'GitHub',
 ]

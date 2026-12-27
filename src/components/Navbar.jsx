@@ -6,6 +6,7 @@ import { MoonIcon, SunIcon } from './icons'
 
 const links = [
   { id: 'home', label: 'Home' },
+  { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
   { id: 'cv', label: 'CV' },
   { id: 'contact', label: 'Contact' },

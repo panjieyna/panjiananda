@@ -25,6 +25,7 @@ Lalu buka http://localhost:5173.
 | Yang diubah | File |
 |---|---|
 | Proyek | `src/data/projects.js` |
+| Pengalaman kerja | `src/data/experience.js` |
 | Pendidikan, organisasi, prestasi | `src/data/cv.js` |
 | Kontak dan media sosial | `src/data/contacts.js` |
 | Tech stack | `src/data/tech.js` |

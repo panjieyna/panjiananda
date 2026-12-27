@@ -7,11 +7,12 @@ export default function useActiveSection(ids) {
 
   useEffect(() => {
     function handleScroll() {
-      const current = ids.findLast((id) => {
-        const section = document.getElementById(id)
-        const top = section.offsetTop - 100
-        return window.scrollY > top && window.scrollY <= top + section.offsetHeight
-      })
+      // Section terakhir yang sudah dilewati, jadi section tanpa menu ikut menu sebelumnya
+      // Di paling bawah, pilih menu terakhir walau section-nya terlalu pendek untuk sampai ke atas layar
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+      const current = atBottom
+        ? ids.at(-1)
+        : ids.findLast((id) => window.scrollY > document.getElementById(id).offsetTop - 100)
       if (current) setActiveId(current)
     }
     window.addEventListener('scroll', handleScroll)

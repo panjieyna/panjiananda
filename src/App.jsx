@@ -2,11 +2,13 @@ import { useState } from 'react'
 import Contact from './components/Contact'
 import CV from './components/CV'
 import EasterEgg from './components/EasterEgg'
+import Experience from './components/Experience'
 import Footer from './components/Footer'
 import Home from './components/Home'
 import Navbar from './components/Navbar'
 import Projects from './components/Projects'
 import Sidebar from './components/Sidebar'
+import TechStack from './components/TechStack'
 import useKeyDown from './hooks/useKeyDown'
 import useTheme from './hooks/useTheme'
 
@@ -41,7 +43,9 @@ export default function App() {
         <Sidebar />
         <main className="content">
           <Home />
+          <Experience />
           <Projects />
+          <TechStack />
           <CV />
           <Contact />
         </main>

@@ -460,17 +460,6 @@ a:hover {
 /* =====================
    SKILLS
    ===================== */
-.skills-section {
-    margin-top: 3rem;
-}
-
-.subsection-title {
-    font-size: 1.3rem;
-    font-weight: 600;
-    margin-bottom: 1.5rem;
-    color: var(--text);
-}
-
 .skills-grid {
     display: flex;
     flex-wrap: wrap;
