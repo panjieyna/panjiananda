@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react'
 
+// Section dianggap sedang dilihat saat judulnya sudah sejauh ini dari atas layar
+const READING_LINE = 250
+
 // Cari section yang sedang dilihat, untuk menandai menu di navbar.
 // ids harus array tetap (dibuat di luar komponen).
 export default function useActiveSection(ids) {
@@ -12,7 +15,7 @@ export default function useActiveSection(ids) {
       const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
       const current = atBottom
         ? ids.at(-1)
-        : ids.findLast((id) => window.scrollY > document.getElementById(id).offsetTop - 100)
+        : ids.findLast((id) => window.scrollY > document.getElementById(id).offsetTop - READING_LINE)
       if (current) setActiveId(current)
     }
     window.addEventListener('scroll', handleScroll)

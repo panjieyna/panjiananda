@@ -1272,23 +1272,46 @@ body.party {
         padding: 1rem;
     }
 
+    /* Menu turun dari navbar, setinggi isinya */
     .nav-links {
-        position: fixed;
-        top: 60px;
-        right: -100%;
-        width: 70%;
-        height: calc(100vh - 60px);
-        background: var(--bg-primary);
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        max-height: calc(100dvh - 100%);
+        overflow-y: auto;
         flex-direction: column;
-        padding: 2rem;
-        box-shadow: -5px 0 20px var(--shadow);
-        transition: right 0.3s ease;
-        gap: 1rem;
-        z-index: 1001;
+        gap: 0.25rem;
+        padding: 0.75rem;
+        background: var(--bg-primary);
+        border-top: 1px solid var(--border);
+        border-radius: 0 0 12px 12px;
+        box-shadow: 0 12px 24px var(--shadow);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
     }
 
     .nav-links.active {
-        right: 0;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .nav-link {
+        padding: 0.65rem 1rem;
+        border-radius: 8px;
+        font-size: 1rem;
+    }
+
+    .nav-link.active {
+        color: var(--primary);
+        background: color-mix(in srgb, var(--primary) 10%, transparent);
+    }
+
+    .nav-link::after {
+        display: none;
     }
 
     .profile-section {
